@@ -1,0 +1,3 @@
+# Evidence Model
+
+Evidence fields: evidence_id, source_device_id, target_id, probe_type, observed_at_utc, monotonic_age_ms, ttl_ms, outcome(pass/fail/unknown), reason_code, sanitized attributes, provenance. Peer evidence authenticated, freshness checked, bounded and never treated as commands. Confidence low/medium/high is rule-derived, not statistical probability. Record contradictory evidence; unknown permission is not failure. Correlate by outlet, dependency and time window; clock skew handled via receipt time and local monotonic duration. Do not equate reachable TCP with application health.

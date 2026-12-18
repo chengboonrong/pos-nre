@@ -1,0 +1,3 @@
+# Control Plane
+
+Proposed independent Rust Axum service, PostgreSQL candidate, Singapore region candidate. Components: enrollment/identity, ingestion, incident projection, heartbeat evaluator, notification worker, read-only support API, audit and retention jobs. API: POST /v1/heartbeats, POST /v1/events/batch, GET /v1/outlets, GET /v1/incidents/{id}; enrollment admin-only. TLS, per-device credentials, rate limits, payload limits, idempotency keys. Durable commit before acknowledgement. Separate notification retries from ingestion. Backups encrypted, restore tested; health checks and service monitoring independent of outlet. No inbound outlet connection, no business data access. Single VPS pilot only if availability risk accepted; define RPO/RTO before production.

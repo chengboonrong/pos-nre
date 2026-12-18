@@ -1,0 +1,3 @@
+# Recovery Playbooks
+
+Reconnect: acquire per-session single-flight lock; check policy, identity and existing reconnect ownership; call approved host adapter; bounded timeout, max three attempts with exponential backoff/jitter and cooldown; verify application heartbeat and relevant business acknowledgement if available; otherwise mark business verification unknown. On failure escalate. Network loss: wait for OS connectivity event then re-probe; never alter IP. WAN loss: persist telemetry, retry independently. Service restart only separately approved and lifecycle-safe. No payment retry, blind order replay, database changes, router restart or master promotion. Record every decision, attempt and result. Stop on kill switch or conflicting identity.

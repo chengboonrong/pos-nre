@@ -1,0 +1,3 @@
+# Remote Commands
+
+DEFERRED, not MVP. Future design: outbound authenticated polling; typed allowlisted read-only probes first, recovery only after explicit approval and local policy. Command fields ID, tenant, target, issuer, action, bounded parameters, issued/expiry time, nonce, authorization and audit correlation. Reject expired, replayed, cross-tenant, unauthorized or unsupported requests; persist execution deduplication; return sanitized result. No arbitrary shell, payment or DB actions, IP changes or master promotion. Separate threat model, penetration testing, client consent and kill switch required before activation. MVP exposes no command execution endpoint.
