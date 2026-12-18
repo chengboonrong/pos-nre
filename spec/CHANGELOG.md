@@ -36,6 +36,6 @@ Applies the owner decisions of 2026-12-18 from the P0 audit (`docs/p0/09-risks-a
 | (new) | A41 | RBAC role separation (R18) |
 | (new) | A42 | Console MFA and session timeout (R18) |
 | (new) | A43 | Retention and deletion, including backups (R18) |
-| (new) | A44 | Edge/server schema version skew |
+| (new) | A44 | Edge/server schema version skew (R15) |
 
-Release gate: the hard gates are now A12 and A18a, and A24 refers to A12/A18a. HANDOFF: demonstrate A26–A39 and A40a before the pilot; measure A40b during it.
+Release gate: the hard gates are now A12 and A18a, and A24 refers to A12/A18a. HANDOFF and IMPLEMENTATION: demonstrate A26–A39, A40a and A41–A44 before the pilot; measure A40b during it.

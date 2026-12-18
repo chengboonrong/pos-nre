@@ -14,8 +14,8 @@ Status: **planning ranges, not commitments** (`IMPLEMENTATION.md:18`). The owner
 |---|---|---|---|---|---|---|
 | M0 | Grounded P0 | Fill 02/03 from the artefacts, dependency inventory and ADRs, and update this plan | **1–2 ew** | 3–5 d | (A21 inventory) | Owner approves the discovery gate (`HANDOFF.md:6`) |
 | M1 | Read-only foundation (P1) | Rust workspace; cross-compile spike for each target; bridge (05); registry; fake clock and probes; TCP probes; IP check; bounded store; manual diagnostic view on one staging device; flags off by default | **2–3 ew** | 1–2 w | A01, A02, A03, A04, A14, A20 (flag), A21–A23 | A01 on staging; baseline measured |
-| M2 | Local observation (P2, probe-only) | Dependency graph, scheduler, freshness, correlation and deduplication, dashboard, redacted export | **1.5–2.5 ew** | 1–2 w (with peer auth) | A05–A08, A12, A13, A15, A17, A18a (observation only), A36 | Observation-only staging run |
-| M2+ | *Deferred past the MVP (D-04)*: authenticated peer channel | Key provisioning, mTLS or signed heartbeat, replay protection, port and firewall work | **+2–3 ew** | (inside P2) | A16 | Security review of the peer channel |
+| M2 | Local observation (P2, probe-only) | Dependency graph, scheduler, freshness, correlation and deduplication, dashboard, redacted export | **1.5–2.5 ew** | 1–2 w (v1.2.0 P2 included peer auth) | A05–A08, A12, A13, A15, A16 (where identity exists), A17, A18a (observation only), A36 | Observation-only staging run |
+| M2+ | *Deferred past the MVP (D-04)*: authenticated peer channel | Key provisioning, mTLS or signed heartbeat, replay protection, port and firewall work | **+2–3 ew** | (inside P2) | A16 (authenticated-channel cases) | Security review of the peer channel |
 | M3 | Remote reporting (P2R) | Edge uploader and persistent queue (1–1.5); nre-server ingestion, enrollment, tenancy, audit (1.5–2.5); read-only console (1–2) | **3.5–6 ew** | 2–3 w | A26–A34, A38, A39, A41–A44 | Remote staging run with WAN cut and restore |
 | M4 | Alerts and outage drills (P3R) | Notifier, grouping, resolution, delivery audit, cloud-outage and queue-full simulations | **1–2 ew** | 1–2 w | A29, A30, A35, A38 | Alert storm drill |
 | M5 | Recovery (P3) | Host adapter, policy, single-flight, backoff, verification, audit, kill switch | **2–4 ew**, plus an ADR if business code must change (RK-03) | 2–3 w | A09, A10, A11, A18a (with recovery), A37 | Staging fault tests; stays **off** for the first pilot (D-02) |
@@ -33,7 +33,7 @@ With two engineers, M3 can run in parallel with M2/M5 after the schema ADR (`IMP
 ## Why these differ from the spec
 - **M0**: there are four repos (or fewer, if roles share a codebase), plus two ADR sets and a threat model update.
 - **M1**: cross-compiling the FFI or packaging a sidecar for unverified targets is usually the long pole. Its cost is unknown until DV-2.
-- **M2+**: the spec folds LAN PKI into P2 (F05). That is split out here.
+- **M2+**: spec v1.2.0 folded LAN PKI into P2 (F05). It is split out here, and v1.2.1 defers it past the MVP (D-04).
 - **M3**: enrollment, tenancy, audit and a console are each real work, which 2–3 weeks underestimates.
 
 ## Critical path

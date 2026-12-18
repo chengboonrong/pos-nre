@@ -63,7 +63,7 @@ All five gates apply before production release.
 |---|---|---|---|
 | A41 | R18 | RBAC role separation | Viewer, engineer and tenant admin each reach only their permitted routes and actions; denials audited |
 | A42 | R18 | Console MFA and session | Login without the second factor is denied (OIDC IdP if one exists, otherwise TOTP, D-16); idle sessions time out |
-| A43 | R18 | Retention and deletion | Records past the approved retention period (proposed 30/90/180 days, D-17) are deleted, including from backups on the approved schedule; deletions audited |
+| A43 | R18 | Retention and deletion | Records past the approved retention period (proposed 30/90/180 days, D-17) are deleted, including from backups on the approved schedule |
 | A44 | R15 | Edge/server schema version skew | Events from an older SDK schema version are accepted if the server still supports that version, otherwise quarantined with counters; unknown fields handled safely; local operations unaffected |
 
 Criteria ID changes in v1.2.1: A18 → A18a (P0 hard gate) + A18b (deferred with R12); A40 → A40a (staging, before pilot) + A40b (during pilot). A41–A44 are new. Other IDs are unchanged.

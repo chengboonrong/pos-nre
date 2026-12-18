@@ -1,4 +1,4 @@
-# P0-09 Risk register and unresolved decisions
+# P0-09 Risk register and owner decisions
 
 ## Owner decisions
 The owner decided all 18 on **2026-12-18**: D-01 as stated below, and D-02 to D-18 by accepting the recommended option. Conditional recommendations stay conditional. Their open preconditions are listed after the table. The amendments are applied in spec v1.2.1 (`spec/CHANGELOG.md`).
