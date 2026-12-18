@@ -1,6 +1,6 @@
 # P0-05 Edge engine integration proposal (ADR draft)
 
-Status: **proposed. The choice is blocked on DV-2 (OS) and R-01..R-04 (Flutter version).** This draft lays out the options so the decision (D-03) can be made the day those arrive.
+Status: **proposed. The choice is blocked on DV-2 (OS) and R-01..R-04 (Flutter version).** This draft lays out the options so the decision (D-03, accepted 2026-12-18 as "decide with these rules when DV-2 and R-01 arrive") can be made the day those arrive.
 
 ## Requirements that drive the choice
 - R01 says lifecycle-safe init and shutdown, and the SDK disabled means baseline behaviour (A01).
@@ -8,7 +8,7 @@ Status: **proposed. The choice is blocked on DV-2 (OS) and R-01..R-04 (Flutter v
 - The resource budget is RSS ≤20 MB incremental and idle CPU ≤1% (`PRD.md:31`), unmeasured.
 - Preserve the Flutter architecture (`PRD.md:34`), and make no business-path changes without an ADR (`HANDOFF.md:8,10`).
 - The local agent cannot see its own crash (`ARCHITECTURE.md:49`).
-- Rollback must be possible by flag or by build (A20, A40).
+- Rollback must be possible by flag or by build (A20, A40a).
 
 ## Options
 | | A. In-process, flutter_rust_bridge | B. In-process, `dart:ffi` over a small C ABI | C. Sidecar process (local IPC) | D. A or B plus a tiny OS-level watchdog |
@@ -39,14 +39,14 @@ Status: **proposed. The choice is blocked on DV-2 (OS) and R-01..R-04 (Flutter v
 - **Kill switches are local.** Observation and recovery have separate flags (R11), and both are read at every decision point. Turning observation off stops all timers and closes all sockets. This is the A01 baseline.
 - **Storage isolation.** NRE files go in a dedicated directory under the app's support path, never inside the business DB file or using its locks (A14). Corruption leads to discarding the store, counting the loss and carrying on.
 - **No business writes.** The core has no API that can write business data. The host adapter exposes only `observe*`, `requestReconnect`, `queryRecoveryReadiness` and `verifyConnection` (`ARCHITECTURE.md:26`).
-- **Recovery** is implemented in P3 and stays off until D-02. It is single-flight per dependency, runs at most D-08 attempts, and never runs a second reconnect loop in competition with the host's own (`IMPLEMENTATION.md:12`).
+- **Recovery** is implemented in P3 and stays off for the first pilot (D-02). It is single-flight per dependency, runs at most 3 attempts per incident and then cools down and escalates (D-08), and never runs a second reconnect loop in competition with the host's own (`IMPLEMENTATION.md:12`).
 
 ## Integration steps (after discovery)
 1. Add the SDK dependency to one app (staging) with every flag off. Run the existing tests and baseline (A01, R-08).
 2. Wire lifecycle and `observeConnection` from the existing connection code, which is read-only (R-05).
-3. Configure endpoints from the registry (D-07). Enable TCP probes on one staging device (A04).
+3. Configure endpoints from the registry, imported locally as a signed config file (D-07). Enable TCP probes on one staging device (A04).
 4. Add the dashboard route using existing navigation (R08, A13).
-5. Add the uploader behind its own flag (A26, A40).
+5. Add the uploader behind its own flag (A26, A40a).
 
 ## Unknowns that could change this proposal
 - OS and background execution limits (DV-2). On Android, Doze or app standby can delay timers, which affects A05 and A17.
@@ -54,4 +54,4 @@ Status: **proposed. The choice is blocked on DV-2 (OS) and R-01..R-04 (Flutter v
 - Whether a callable reconnect hook exists (R-05). If not, recovery needs a business-code change ADR.
 
 ## AC coverage
-A01, A05, A09–A11, A13, A14, A17, A19, A20, A24, A26, A38 and A40.
+A01, A05, A09–A11, A13, A14, A17, A19, A20, A24, A26, A38 and A40a.

@@ -4,4 +4,4 @@ Rust-first reliability platform for Flutter POS/KDS fleets: Edge Engine, Control
 
 Status: Phase P0 (architecture discovery / plan audit). No implementation until the discovery report is approved.
 
-Authoritative spec: [`spec/`](spec/) (v1.2.0, 22 documents, 40 acceptance criteria).
+Authoritative spec: [`spec/`](spec/) (v1.2.1, 22 documents, 46 acceptance criteria).

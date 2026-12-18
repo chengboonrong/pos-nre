@@ -14,11 +14,11 @@ flowchart LR
     API --> DB[(PostgreSQL)]
     API --> BK[(Encrypted backups, same region)]
   end
-  API -- "alerts: minimal IDs + link" --> N[Email / Telegram<br/>D-11]
-  S[Support engineer<br/>Malaysia] -- "HTTPS + SSO/MFA<br/>read-only" --> API
+  API -- "alerts: minimal IDs + link" --> N[Email first<br/>Telegram only with client approval, D-11]
+  S[Support engineer<br/>Malaysia] -- "HTTPS + OIDC SSO or TOTP MFA (D-16)<br/>read-only" --> API
 ```
 
-There is one binary (Axum), with bounded internal tasks for ingestion, projection, the heartbeat evaluator, notifications and retention. Components get split out only when measured load demands it. This departs from the component list in `CONTROL_PLANE.md:3` in packaging only, not in function. The console is server-rendered HTML from the same binary (D-15). The Flutter Web alternative is listed under D-15.
+There is one binary (Axum), with bounded internal tasks for ingestion, projection, the heartbeat evaluator, notifications and retention. Components get split out only when measured load demands it. This departs from the component list in `CONTROL_PLANE.md:3` in packaging only, not in function. The console is server-rendered HTML from the same binary (D-15, accepted 2026-12-18), not Flutter Web. Console identity uses the support team's IdP via OIDC if one exists, otherwise built-in accounts with TOTP (D-16).
 
 ## API (MVP)
 | Route | Auth | Notes | AC |
@@ -66,7 +66,7 @@ The design minimises how much personal data exists at all:
 2. Does viewing the console from Malaysia count as a transfer of personal data out of Singapore? If so, what is the transfer mechanism (contractual clauses or binding terms)?
 3. Do Malaysia's PDPA obligations apply to the support team's own processing, given the 2024 amendments covering data processors and breach notification?
 4. Retention: the proposal of 30/90/180 days (`DATA_GOVERNANCE.md:3`) must be client-approved, including the backup deletion schedule.
-5. Do the alert providers (D-11) receive anything that counts as personal data?
+5. Does the email provider (and Telegram, if the client approves it, D-11) receive anything that counts as personal data?
 
 ## Malaysia-to-Singapore support workflow (proposed)
 SG and MY are both UTC+8, so the clocks match. The existing support channel and ticket system are **UNVERIFIED — needs P-05**.
@@ -86,12 +86,12 @@ This follows the spec: tenant → outlet → device (`MULTI_TENANCY.md:3`).
 - Postgres row-level security is defence in depth, cheap to add on Postgres.
 - Cross-tenant tests use guessed IDs (A32).
 
-For the MVP pilot, run **one instance per client** (D-06). That adds hard isolation at zero code cost, while keeping the schema multi-tenant-ready.
+For the MVP pilot, run **one instance per client** (D-06, accepted 2026-12-18). That adds hard isolation at zero code cost, while keeping the schema multi-tenant-ready.
 
 ## Deployment options (nothing provisioned; not priced)
 | Option | What | Pros | Cons | Fits pilot? |
 |---|---|---|---|---|
-| 1. Single VPS, Singapore region, self-managed | One VM running nre-server and Postgres; nightly encrypted backups to a separate object store in the same region | Cheapest and simplest; full control; easy to self-host | Single point of failure; the operator patches the OS and DB; RPO is about 24 h unless WAL archiving is set up | Yes, **if availability risk is accepted** (`CONTROL_PLANE.md:3`) |
+| 1. Single VPS, Singapore region, self-managed | One VM running nre-server and Postgres; nightly encrypted backups to a separate object store in the same region | Cheapest and simplest; full control; easy to self-host | Single point of failure; the operator patches the OS and DB; RPO is about 24 h unless WAL archiving is set up | **Chosen for the pilot (D-18, accepted 2026-12-18)**, with the availability risk accepted (`CONTROL_PLANE.md:3`) |
 | 2. Managed cloud, Singapore region | Container service plus managed Postgres, in any major provider's Singapore region | Managed backups and point-in-time restore, multi-AZ option, patching handled | Higher cost; vendor-specific; more IAM surface | Yes, if the owner prefers to operate less |
 | 3. Client-hosted (on-prem or the client's own cloud) | The same binary and Postgres, operated by the client or by us under the client's account | Strongest residency and control story; no transfer question for hosting | Our access to it becomes the cross-border question; operations depend on the client | Possible for a security-sensitive client |
 
@@ -100,4 +100,4 @@ Edge agents keep working if the control plane is down (A30), so the pilot's avai
 Outside-in monitoring of the control plane itself (`CONTROL_PLANE.md:3`, "independent of outlet") can use an external uptime check. Which one is an owner choice, and a self-hosted Uptime Kuma on separate infrastructure is one option.
 
 ## AC coverage
-A26–A35, A38, A39 and A40 (uploader disable).
+A26–A35, A38, A39, A40a (uploader disable) and A41–A44.
