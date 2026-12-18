@@ -39,7 +39,7 @@ Citations are `file:line`.
 | F23 | Low | CHANGELOG cites "preserved archives" that are not in the repo, and its order is non-chronological | No |
 | F24 | Low | The console spec assumes an "existing identity provider" that may not exist | Yes (D-16) |
 
-The owner decisions (D-xx) are in [09-risks-and-decisions.md](09-risks-and-decisions.md).
+The owner decisions (D-xx) are in [09-risks-and-decisions.md](09-risks-and-decisions.md). All 18 were decided on 2026-12-18, some conditionally, and the amendments are applied in spec v1.2.1. The findings below are kept as written against v1.2.0, and their `file:line` citations refer to v1.2.0.
 
 ## Blocker
 

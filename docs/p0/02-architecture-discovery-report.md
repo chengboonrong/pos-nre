@@ -42,7 +42,7 @@ The rows are what the SDK must handle (A01, A17). The columns are each role × O
 | Network interface change | N-01 | | | |
 
 ## 4. Reconnection ownership
-For each link: which code reconnects, when it triggers, and whether a callable hook exists for R07's `requestReconnect` and `verifyConnection`. **UNVERIFIED — needs R-05, P-01.** If no callable hook exists, R07 recovery is not possible without changing business code. That needs an ADR and approval (`HANDOFF.md:10`), and it bears on decision D-02.
+For each link: which code reconnects, when it triggers, and whether a callable hook exists for R07's `requestReconnect` and `verifyConnection`. **UNVERIFIED — needs R-05, P-01.** If no callable hook exists, R07 recovery is not possible without changing business code. That needs an ADR and approval (`HANDOFF.md:10`), and it bears on D-02 (accepted: recovery built but off for the first pilot).
 
 ## 5. Storage
 Business DB engine and path per role, and whether NRE's store can sit in a separate file or directory with no shared locks. **UNVERIFIED — needs S-01, S-02.**
@@ -54,7 +54,7 @@ On E-01 hardware, with the SDK absent:
 - LAN traffic per device-hour;
 - app binary size.
 
-These are the baseline for `PRD.md:31` and A19/A40. **Not measured. Needs E-01, E-02.**
+These are the baseline for `PRD.md:31` and A19/A40a. **Not measured. Needs E-01, E-02.**
 
 ## 7. Proposed integration points
 To be filled from sections 2–4. Candidate seams, all hypothetical:
@@ -72,4 +72,4 @@ Pending sections 1–7. The plan shape is fixed already: an observation-only SDK
 Seeded from [09-risks-and-decisions.md](09-risks-and-decisions.md). New risks get added here as artefacts arrive.
 
 ## AC coverage
-This report grounds A01, A02, A09, A10, A14, A17, A18 and A20. Until it is filled, none of these can be designed in detail.
+This report grounds A01, A02, A09, A10, A14, A17, A18a and A20. Until it is filled, none of these can be designed in detail.

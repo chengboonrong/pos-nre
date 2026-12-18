@@ -21,8 +21,8 @@ Data was pulled on 2026-12-18 from the crates.io API (`/api/v1/crates/<name>` an
 | if-addrs | 0.16.0 | MIT OR BSD-3-Clause | not declared | 2026-12-07 | 2 (`libc`, `windows-sys`) | **Candidate.** Gives interface and address only, with **no routes or gateway**, so R03's route check needs a platform adapter. Verify it per OS (DV-2) |
 | netdev | 0.48.1 | MIT | not declared | 2026-11-28 | 14 | Alternative to if-addrs that also reports the default gateway. Heavier, especially netlink on Linux and objc2 on Apple. Compare only if gateway data is required |
 | socket2 | 0.6.7 | MIT OR Apache-2.0 | 1.70 | 2026-12-11 | 2 | **Defer.** `tokio::net::TcpStream::connect` plus `tokio::time::timeout` covers R04. Add only on a proven need (`DEPENDENCIES.md:13`) |
-| rustls | 0.23.49 | Apache-2.0 OR ISC OR MIT | 1.71 | 2026-12-11 | 5 | Adopt for the uploader and, if D-04 keeps it, the peer channel. **Default crypto provider is `aws-lc-rs`** (see below) |
-| tokio-rustls | 0.26.6 | MIT OR Apache-2.0 | 1.71 | 2026-09-28 | 2 | Only with the peer channel (D-04) |
+| rustls | 0.23.49 | Apache-2.0 OR ISC OR MIT | 1.71 | 2026-12-11 | 5 | Adopt for the uploader. The peer channel is deferred past the MVP (D-04). **Default crypto provider is `aws-lc-rs`** (see below) |
+| tokio-rustls | 0.26.6 | MIT OR Apache-2.0 | 1.71 | 2026-09-28 | 2 | **Defer.** Only with the peer channel, which D-04 deferred past the MVP |
 | rusqlite | 0.44.0 | MIT (bundled SQLite is public domain) | **1.89.0** | 2026-12-10 | 5 | Candidate for the diagnostic store and telemetry queue. Compare against an append-only file journal and redb (below) |
 | redb | 5.0.1 | MIT OR Apache-2.0 | **1.90** | 2026-12-02 | 2 | Pure-Rust embedded key-value store, no C toolchain. Alternative to rusqlite |
 | petgraph | 0.8.3 | MIT OR Apache-2.0 | 1.64 | 2025-09-30 | 3 | **Reject for MVP.** An outlet has under about 20 nodes, so a `Vec` and adjacency list is enough. Repo active (pushed 2026-12-12) |

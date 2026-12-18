@@ -13,10 +13,10 @@
 | 06 | [Control plane proposal](06-control-plane-proposal.md) | ADR draft |
 | 07 | [Threat model and data flows](07-threat-model-and-data-flows.md) | Draft against the proposed design |
 | 08 | [Milestones and estimates](08-milestones-and-estimates.md) | Ranges with assumptions |
-| 09 | [Risks and decisions](09-risks-and-decisions.md) | 18 owner decisions, 16 risks |
+| 09 | [Risks and decisions](09-risks-and-decisions.md) | 18 owner decisions, all decided 2026-12-18 (open preconditions listed), 16 risks |
 
 ## Acceptance-criteria traceability
-A requirement marked `*` is inferred: the A26–A40 table in `spec/ACCEPTANCE.md` has no requirement column (audit F16). "Addressed in" lists the P0 documents that design for, unblock or raise a finding against each AC. **Nothing here passes an AC.** All 40 are specifications that have not been executed (`spec/ACCEPTANCE.md:58`). [08](08-milestones-and-estimates.md) schedules every AC to a milestone.
+A requirement marked `*` is inferred: the A26–A40b table in `spec/ACCEPTANCE.md` has no requirement column (audit F16). "Addressed in" lists the P0 documents that design for, unblock or raise a finding against each AC. **Nothing here passes an AC.** All 46 (spec v1.2.1) are specifications that have not been executed (`spec/ACCEPTANCE.md:71`). v1.2.1 split A18 into A18a/A18b and A40 into A40a/A40b, and added A41–A44 (D-12). [08](08-milestones-and-estimates.md) schedules every AC to a milestone.
 
 | AC | Requirement | Addressed in |
 |---|---|---|
@@ -37,7 +37,8 @@ A requirement marked `*` is inferred: the A26–A40 table in `spec/ACCEPTANCE.md
 | A15 | R10 | 01, 07 |
 | A16 | R05, R07 | 00, 01, 03, 07, 09 |
 | A17 | R01, R05 | 01, 02, 05, 07, 09 |
-| A18 | R07, R12 | 00, 01, 02, 07, 09 |
+| A18a | R07 | 00, 01, 02, 07, 09 |
+| A18b | R12 | 00, 01 |
 | A19 | R01, R09 | 00, 01, 05, 07, 09 |
 | A20 | R11 | 01, 02, 05 |
 | A21 | R13 | 01, 04, 07, 09 |
@@ -59,4 +60,9 @@ A requirement marked `*` is inferred: the A26–A40 table in `spec/ACCEPTANCE.md
 | A37 | R07* | 00, 07 |
 | A38 | R15* | 05, 06, 07, 09 |
 | A39 | R19* | 06, 07, 09 |
-| A40 | R20* | 00, 05, 06, 09 |
+| A40a | R20* | 00, 02, 05, 06, 09 |
+| A40b | R20* | 00, 08 |
+| A41 | R18 | 00, 07, 09 |
+| A42 | R18 | 00, 03, 07, 09 |
+| A43 | R18 | 00, 07, 09 |
+| A44 | R15 | 00, 06, 09 |

@@ -1,6 +1,6 @@
 # Diagnostic Rules
 
-Evaluate fresh evidence using three-valued predicates (pass/fail/unknown). Rules return candidate cause, supporting and contradictory evidence, confidence and next probe; never infer certainty from a timeout. Debounce three missed local heartbeats (default 3s); correlate only verified dependencies. Prefer smallest affected component.
+Evaluate fresh evidence using three-valued predicates (pass/fail/unknown). Rules return candidate cause, supporting and contradictory evidence, confidence and next probe; never infer certainty from a timeout. Debounce three consecutive missed local heartbeats at the default 3 s interval (about 9 s, not a 3 s total; detection target 15 s p95, D-09); correlate only verified dependencies. Prefer smallest affected component.
 | Rule | Evidence | Action |
 |---|---|---|
 | LINK_DOWN | interface unavailable | wait OS recovery; staff guidance |
